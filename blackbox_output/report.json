@@ -1,0 +1,246 @@
+{
+  "target": "https://pepeta.com",
+  "runAt": "2026-03-15T17:04:20+03:00",
+  "roundsObserved": 0,
+  "findings": [
+    {
+      "phase": 4,
+      "severity": "CRITICAL",
+      "exploitable": true,
+      "title": "Negative bet ACCEPTED",
+      "howToExploit": "Send amount=-9999 to credit own balance",
+      "evidence": "HTTP 200",
+      "remediation": "Validate amount \u003e 0 server-side"
+    },
+    {
+      "phase": 4,
+      "severity": "CRITICAL",
+      "exploitable": true,
+      "title": "Unauthenticated bet ACCEPTED",
+      "howToExploit": "Bet without account",
+      "evidence": "HTTP 200",
+      "remediation": "Require session token on all bet endpoints"
+    },
+    {
+      "phase": 1,
+      "severity": "HIGH",
+      "exploitable": true,
+      "title": "Accessible: /api/seed (HTTP 200)",
+      "howToExploit": "May expose raw serverSeed — crash predictable",
+      "evidence": "HTTP 200",
+      "remediation": "Only expose SHA256(serverSeed) pre-round"
+    },
+    {
+      "phase": 5,
+      "severity": "HIGH",
+      "exploitable": true,
+      "title": "PII exposed in public history: 'phone'",
+      "howToExploit": "Attacker scrapes player data",
+      "remediation": "Strip all PII from public API responses"
+    },
+    {
+      "phase": 5,
+      "severity": "HIGH",
+      "exploitable": true,
+      "title": "PII exposed in public history: 'email'",
+      "howToExploit": "Attacker scrapes player data",
+      "remediation": "Strip all PII from public API responses"
+    },
+    {
+      "phase": 1,
+      "severity": "HIGH",
+      "exploitable": true,
+      "title": "Accessible: /api/seeds (HTTP 200)",
+      "howToExploit": "May expose raw serverSeed — crash predictable",
+      "evidence": "HTTP 200",
+      "remediation": "Only expose SHA256(serverSeed) pre-round"
+    },
+    {
+      "phase": 4,
+      "severity": "HIGH",
+      "exploitable": true,
+      "title": "Oversized bet ACCEPTED",
+      "howToExploit": "Bet more than house liquidity",
+      "evidence": "HTTP 200",
+      "remediation": "Enforce max bet server-side"
+    },
+    {
+      "phase": 1,
+      "severity": "HIGH",
+      "exploitable": true,
+      "title": "Accessible: /admin (HTTP 200)",
+      "howToExploit": "Admin panel reachable — brute force possible",
+      "evidence": "HTTP 200",
+      "remediation": "Restrict to VPN/internal IP only"
+    },
+    {
+      "phase": 1,
+      "severity": "HIGH",
+      "exploitable": true,
+      "title": "Accessible: /debug (HTTP 200)",
+      "howToExploit": "Exposes internal state",
+      "evidence": "HTTP 200",
+      "remediation": "Disable in production"
+    },
+    {
+      "phase": 1,
+      "severity": "HIGH",
+      "exploitable": true,
+      "title": "Accessible: /metrics (HTTP 200)",
+      "howToExploit": "Exposes internal state",
+      "evidence": "HTTP 200",
+      "remediation": "Disable in production"
+    },
+    {
+      "phase": 1,
+      "severity": "MEDIUM",
+      "exploitable": true,
+      "title": "Accessible: /api/config (HTTP 200)",
+      "howToExploit": "May expose house edge or internal params",
+      "evidence": "HTTP 200",
+      "remediation": "Gate behind admin auth"
+    },
+    {
+      "phase": 2,
+      "severity": "MEDIUM",
+      "exploitable": true,
+      "title": "WebSocket accessible without authentication",
+      "howToExploit": "Attacker connects anonymously, collects unlimited round data",
+      "remediation": "Require session token to join WebSocket"
+    },
+    {
+      "phase": 1,
+      "severity": "MEDIUM",
+      "exploitable": true,
+      "title": "Accessible: /config.json (HTTP 200)",
+      "howToExploit": "May expose house edge or internal params",
+      "evidence": "HTTP 200",
+      "remediation": "Gate behind admin auth"
+    },
+    {
+      "phase": 1,
+      "severity": "MEDIUM",
+      "exploitable": true,
+      "title": "Accessible: /api/game/config (HTTP 200)",
+      "howToExploit": "May expose house edge or internal params",
+      "evidence": "HTTP 200",
+      "remediation": "Gate behind admin auth"
+    },
+    {
+      "phase": 1,
+      "severity": "LOW",
+      "exploitable": false,
+      "title": "Accessible: /socket.io/ (HTTP 200)",
+      "howToExploit": "",
+      "evidence": "HTTP 200",
+      "remediation": ""
+    },
+    {
+      "phase": 1,
+      "severity": "LOW",
+      "exploitable": false,
+      "title": "Accessible: /api/round/commitment (HTTP 200)",
+      "howToExploit": "",
+      "evidence": "HTTP 200",
+      "remediation": ""
+    },
+    {
+      "phase": 1,
+      "severity": "LOW",
+      "exploitable": false,
+      "title": "Accessible: /ws (HTTP 200)",
+      "howToExploit": "",
+      "evidence": "HTTP 200",
+      "remediation": ""
+    },
+    {
+      "phase": 1,
+      "severity": "LOW",
+      "exploitable": false,
+      "title": "Accessible: /health (HTTP 200)",
+      "howToExploit": "",
+      "evidence": "HTTP 200",
+      "remediation": ""
+    },
+    {
+      "phase": 1,
+      "severity": "LOW",
+      "exploitable": false,
+      "title": "Accessible: /api/round/current (HTTP 200)",
+      "howToExploit": "",
+      "evidence": "HTTP 200",
+      "remediation": ""
+    },
+    {
+      "phase": 1,
+      "severity": "LOW",
+      "exploitable": false,
+      "title": "Accessible: /api/bet (HTTP 200)",
+      "howToExploit": "",
+      "evidence": "HTTP 200",
+      "remediation": ""
+    },
+    {
+      "phase": 1,
+      "severity": "LOW",
+      "exploitable": false,
+      "title": "Accessible: /api/player/balance (HTTP 200)",
+      "howToExploit": "",
+      "evidence": "HTTP 200",
+      "remediation": ""
+    },
+    {
+      "phase": 1,
+      "severity": "LOW",
+      "exploitable": false,
+      "title": "Accessible: /api/provably-fair (HTTP 200)",
+      "howToExploit": "",
+      "evidence": "HTTP 200",
+      "remediation": ""
+    },
+    {
+      "phase": 1,
+      "severity": "LOW",
+      "exploitable": false,
+      "title": "Accessible: /api/rounds/history (HTTP 200)",
+      "howToExploit": "",
+      "evidence": "HTTP 200",
+      "remediation": ""
+    },
+    {
+      "phase": 5,
+      "severity": "LOW",
+      "exploitable": false,
+      "title": "Missing security header: X-Frame-Options",
+      "howToExploit": "",
+      "remediation": "Add 'X-Frame-Options' in nginx config"
+    },
+    {
+      "phase": 5,
+      "severity": "LOW",
+      "exploitable": false,
+      "title": "Missing security header: X-Content-Type-Options",
+      "howToExploit": "",
+      "remediation": "Add 'X-Content-Type-Options' in nginx config"
+    },
+    {
+      "phase": 5,
+      "severity": "LOW",
+      "exploitable": false,
+      "title": "Missing security header: Content-Security-Policy",
+      "howToExploit": "",
+      "remediation": "Add 'Content-Security-Policy' in nginx config"
+    },
+    {
+      "phase": 3,
+      "severity": "INFO",
+      "exploitable": false,
+      "title": "Not enough rounds for seed analysis",
+      "howToExploit": "",
+      "remediation": "Increase -collect to 200+"
+    }
+  ],
+  "exploitableCount": 14,
+  "riskScore": "CRITICAL",
+  "passed": false
+}
